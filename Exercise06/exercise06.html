@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện tập tổng hợp: Hệ Thống Tiện Ích Tổng Hợp 10 Lựa Chọn</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 0; display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background-color: #0f172a; color: #ffffff; padding: 25px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; box-shadow: 4px 0 15px rgba(0,0,0,0.05); }
+        .sidebar-title { font-size: 13px; font-weight: bold; padding: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #1e293b; margin-bottom: 15px; }
+        .tab-btn { background: none; border: none; padding: 12px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; color: #94a3b8; text-align: left; transition: 0.2s; }
+        .tab-btn:hover { background-color: #1e293b; color: #ffffff; }
+        .tab-btn.active { background-color: #2563eb; color: #ffffff; font-weight: 600; }
+        
+        .main-content { flex: 1; padding: 40px; display: flex; justify-content: center; align-items: flex-start; box-sizing: border-box; }
+        .app-card { background: #ffffff; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); max-width: 500px; width: 100%; box-sizing: border-box; }
+        h3 { color: #1e293b; margin-top: 0; margin-bottom: 20px; font-size: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .input-group { margin-bottom: 16px; text-align: left; }
+        label { display: block; font-weight: 600; color: #475569; margin-bottom: 6px; font-size: 14px; }
+        input { width: 100%; padding: 11px 14px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; box-sizing: border-box; outline: none; transition: 0.2s; background-color: #f8fafc; }
+        input:focus { border-color: #2563eb; background-color: #ffffff; }
+        button.action-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 13px; font-size: 15px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.2s; }
+        button.action-btn:hover { background: #1d4ed8; }
+        .result-box { margin-top: 20px; padding: 16px; border-radius: 10px; font-size: 15px; display: none; border-left: 5px solid #cbd5e1; line-height: 1.6; white-space: pre-line; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-title">Luyện tập tổng hợp</div>
+        <button class="tab-btn active" onclick="switchTab(1)">👤 Lựa chọn 1-3: Profile Người Dùng</button>
+        <button class="tab-btn" onclick="switchTab(4)">✖️ Lựa chọn 4: Bảng Cửu Chương</button>
+        <button class="tab-btn" onclick="switchTab(5)">⚖️ Lựa chọn 5: Kiểm Tra Chẵn Lẻ</button>
+        <button class="tab-btn" onclick="switchTab(6)">➕ Lựa chọn 6: Tổng Chuỗi Từ 1-N</button>
+        <button class="tab-btn" onclick="switchTab(7)">📋 Lựa chọn 7: Kết Xuất Dãy Số</button>
+        <button class="tab-btn" onclick="switchTab(8)">✨ Lựa chọn 8: Check Số Nguyên Tố</button>
+        <button class="tab-btn" onclick="switchTab(9)">🔄 Lựa chọn 9: Đảo Ngược Chuỗi</button>
+        <button class="tab-btn" onclick="switchTab(10)">🚪➡︎ Lựa chọn 10: Thoát khỏi chương trình</button>
+    </div>
+    </div>
+
+    <div class="main-content">
+        <div class="app-card">
+            
+            <!-- Tab 1: Gộp chức năng 1, 2, 3 để tối ưu trải nghiệm người dùng -->
+            <div id="tab1" class="tab-content active">
+                <h3>Quản lý hồ sơ tài khoản (Bài 1, 2, 3)</h3>
+                <div class="input-group"><label>Nhập tên người dùng:</label><input type="text" id="username" placeholder="Ví dụ: Nguyễn Văn A"></div>
+                <div class="input-group"><label>Nhập tuổi người dùng:</label><input type="number" id="userage" placeholder="Ví dụ: 20"></div>
+                <button class="action-btn" onclick="handleProfile()">Cập Nhật & In Kết Quả</button>
+                <div id="res1" class="result-box"></div>
+            </div>
+
+            <!-- Tab 4 -->
+            <div id="tab4" class="tab-content">
+                <h3>Toán học: Kết xuất bảng cửu chương</h3>
+                <div class="input-group"><label>Nhập số cần tính:</label><input type="number" id="numBcc" value="5"></div>
+                <button class="action-btn" onclick="handleBcc()">Tạo Bảng Cửu Chương</button>
+                <div id="res4" class="result-box"></div>
+            </div>
+
+            <!-- Tab 5 -->
+            <div id="tab5" class="tab-content">
+                <h3>Toán học: Phân loại Chẵn / Lẻ</h3>
+                <div class="input-group"><label>Nhập trị số nguyên cần quét:</label><input type="number" id="numCl" placeholder="Ví dụ: 13"></div>
+                <button class="action-btn" onclick="handleChanLe()">Kiểm Tra Kết Quả</button>
+                <div id="res5" class="result-box"></div>
+            </div>
+
+            <!-- Tab 6 -->
+            <div id="tab6" class="tab-content">
+                <h3>Toán học: Tích lũy tổng từ 1 đến N</h3>
+                <div class="input-group"><label>Nhập giới hạn biên N:</label><input type="number" id="numN" value="100"></div>
+                <button class="action-btn" onclick="handleSumN()">Tích Lũy Tổng</button>
+                <div id="res6" class="result-box"></div>
+            </div>
+
+            <!-- Tab 7 -->
+            <div id="tab7" class="tab-content">
+                <h3>Mảng: Kết xuất cấu trúc dãy số</h3>
+                <div class="input-group"><label>Nhập các số (cách nhau bởi dấu phẩy):</label><input type="text" id="arrayStr" placeholder="Ví dụ: 10,24,35,88"></div>
+                <button class="action-btn" onclick="handleArray()">In Dãy Số</button>
+                <div id="res7" class="result-box"></div>
+            </div>
+
+            <!-- Tab 8 -->
+            <div id="tab8" class="tab-content">
+                <h3>Toán học: Giám sát Số Nguyên Tố</h3>
+                <div class="input-group"><label>Nhập số nguyên cần quét:</label><input type="number" id="numPrime" placeholder="Ví dụ: 17"></div>
+                <button class="action-btn" onclick="handlePrime()">Kiểm Tra</button>
+                <div id="res8" class="result-box"></div>
+            </div>
+
+            <!-- Tab 9 -->
+            <div id="tab9" class="tab-content">
+                <h3>Xử lý chuỗi: Đảo ngược cấu trúc văn bản</h3>
+                <div class="input-group"><label>Nhập chuỗi ký tự bất kỳ:</label><input type="text" id="inputString" placeholder="Ví dụ: Hello World"></div>
+                <button class="action-btn" onclick="handleReverse()">Thực Thi Đảo Ngược</button>
+                <div id="res9" class="result-box"></div>
+            </div>
+            <!-- Tab 10 -->
+            <button class="tab-btn" onclick="exitApp()" style="color: #ef4444; border-top: 1px solid #334155; margin-top: 10px; padding-top: 15px;">🚪 Thoát Chương Trình</button>
+
+        </div>
+    </div>
+    <script src="./exercise06.js"></script>
+</body>
+</html>

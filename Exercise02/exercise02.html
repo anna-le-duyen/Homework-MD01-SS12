@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Tập Cấu Trúc Điều Kiện (2)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 0; display: flex; min-height: 100vh; }
+        
+        /* Sidebar Menu bên trái */
+        .sidebar { width: 260px; background-color: #1e293b; color: #ffffff; padding: 20px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar-title { font-size: 15px; font-weight: bold; padding: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #334155; margin-bottom: 10px; }
+        .tab-btn { background: none; border: none; padding: 12px 15px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; color: #cbd5e1; text-align: left; transition: 0.2s; display: flex; align-items: center; gap: 8px; }
+        .tab-btn:hover { background-color: #334155; color: #ffffff; }
+        .tab-btn.active { background-color: #3b82f6; color: #ffffff; font-weight: 600; }
+
+        /* Vùng chứa nội dung bên phải */
+        .main-content { flex: 1; padding: 40px; display: flex; justify-content: center; align-items: flex-start; box-sizing: border-box; }
+        .app-card { background: #ffffff; padding: 35px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.04); max-width: 500px; width: 100%; box-sizing: border-box; }
+        h3 { color: #0f172a; margin-top: 0; margin-bottom: 25px; font-size: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
+        
+        /* Cấu trúc Form */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .input-group { margin-bottom: 16px; text-align: left; }
+        label { display: block; font-weight: 600; color: #475569; margin-bottom: 6px; font-size: 14px; }
+        input { width: 100%; padding: 11px 14px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; box-sizing: border-box; outline: none; transition: 0.2s; background-color: #f8fafc; }
+        input:focus { border-color: #3b82f6; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        button.calc-btn { width: 100%; background: #3b82f6; color: white; border: none; padding: 13px; font-size: 15px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.2s; }
+        button.calc-btn:hover { background: #2563eb; }
+        
+        /* Hộp hiển thị kết quả */
+        .result-box { margin-top: 20px; padding: 15px; border-radius: 8px; font-size: 15px; display: none; border-left: 5px solid #cbd5e1; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar điều hướng 8 bài tập -->
+    <div class="sidebar">
+        <div class="sidebar-title">Danh sách bài tập</div>
+        <button class="tab-btn active" onclick="switchTab(1)">🌡️ Bài 1: Độ C → Độ F</button>
+        <button class="tab-btn" onclick="switchTab(2)">📏 Bài 2: Mét → Feet</button>
+        <button class="tab-btn" onclick="switchTab(3)">🟩 Bài 3: S Hình Vuông</button>
+        <button class="tab-btn" onclick="switchTab(4)">🟦 Bài 4: S Chữ Nhật</button>
+        <button class="tab-btn" onclick="switchTab(5)">📐 Bài 5: S Tam Giác Vuông</button>
+        <button class="tab-btn" onclick="switchTab(6)">🧮 Bài 6: Giải PT Bậc 1</button>
+        <button class="tab-btn" onclick="switchTab(7)">🧬 Bài 7: Giải PT Bậc 2</button>
+        <button class="tab-btn" onclick="switchTab(8)">🎂 Bài 8: Kiểm Tra Tuổi</button>
+    </div>
+
+    <!-- Nội dung hiển thị chi tiết thẻ Card -->
+    <div class="main-content">
+        <div class="app-card">
+            
+            <!-- Bài 1 -->
+            <div id="tab1" class="tab-content active">
+                <h3>Nhiệt độ: Chuyển độ C sang độ F</h3>
+                <div class="input-group"><label>Nhập vào nhiệt độ (°C):</label><input type="text" id="b1_c" placeholder="Ví dụ: 37"></div>
+                <button class="calc-btn" onclick="giaiBài1()">Chuyển Đổi</button>
+                <div id="res1" class="result-box"></div>
+            </div>
+
+            <!-- Bài 2 -->
+            <div id="tab2" class="tab-content">
+                <h3>Độ dài: Chuyển từ Mét sang Feet</h3>
+                <div class="input-group"><label>Nhập vào số mét (m):</label><input type="text" id="b2_m" placeholder="Ví dụ: 5"></div>
+                <button class="calc-btn" onclick="giaiBài2()">Chuyển Đổi</button>
+                <div id="res2" class="result-box"></div>
+            </div>
+
+            <!-- Bài 3 -->
+            <div id="tab3" class="tab-content">
+                <h3>Hình học: Diện tích Hình Vuông</h3>
+                <div class="input-group"><label>Nhập vào cạnh a:</label><input type="text" id="b3_a" placeholder="Ví dụ: 4"></div>
+                <button class="calc-btn" onclick="giaiBài3()">Tính Diện Tích</button>
+                <div id="res3" class="result-box"></div>
+            </div>
+
+            <!-- Bài 4 -->
+            <div id="tab4" class="tab-content">
+                <h3>Hình học: Diện tích Hình Chữ Nhật</h3>
+                <div class="input-group"><label>Chiều rộng a:</label><input type="text" id="b4_a" placeholder="Ví dụ: 4"></div>
+                <div class="input-group"><label>Chiều dài b:</label><input type="text" id="b4_b" placeholder="Ví dụ: 6"></div>
+                <button class="calc-btn" onclick="giaiBài4()">Tính Diện Tích</button>
+                <div id="res4" class="result-box"></div>
+            </div>
+
+            <!-- Bài 5 -->
+            <div id="tab5" class="tab-content">
+                <h3>Hình học: Diện tích Tam Giác Vuông</h3>
+                <div class="input-group"><label>Cạnh kề thứ nhất a:</label><input type="text" id="b5_a" placeholder="Ví dụ: 3"></div>
+                <div class="input-group"><label>Cạnh kề thứ hai b:</label><input type="text" id="b5_b" placeholder="Ví dụ: 4"></div>
+                <button class="calc-btn" onclick="giaiBài5()">Tính Diện Tích</button>
+                <div id="res5" class="result-box"></div>
+            </div>
+
+            <!-- Bài 6 -->
+            <div id="tab6" class="tab-content">
+                <h3>Đại số: Giải phương trình bậc 1</h3>
+                <p style="font-size:13px; color:#64748b; margin-top:-10px; margin-bottom:15px;">Dạng toán: ax + b = 0</p>
+                <div class="input-group"><label>Nhập hệ số a:</label><input type="text" id="b6_a" placeholder="Ví dụ: 2"></div>
+                <div class="input-group"><label>Nhập hệ số b:</label><input type="text" id="b6_b" placeholder="Ví dụ: -4"></div>
+                <button class="calc-btn" onclick="giaiBài6()">Giải Phương Trình</button>
+                <div id="res6" class="result-box"></div>
+            </div>
+
+            <!-- Bài 7 -->
+            <div id="tab7" class="tab-content">
+                <h3>Đại số: Giải phương trình bậc 2</h3>
+                <p style="font-size:13px; color:#64748b; margin-top:-10px; margin-bottom:15px;">Dạng toán: ax² + bx + c = 0</p>
+                <div class="input-group"><label>Nhập hệ số a:</label><input type="text" id="b7_a" placeholder="Ví dụ: 1"></div>
+                <div class="input-group"><label>Nhập hệ số b:</label><input type="text" id="b7_b" placeholder="Ví dụ: -3"></div>
+                <div class="input-group"><label>Nhập hệ số c:</label><input type="text" id="b7_c" placeholder="Ví dụ: 2"></div>
+                <button class="calc-btn" onclick="giaiBài7()">Giải Phương Trình</button>
+                <div id="res7" class="result-box"></div>
+            </div>
+
+            <!-- Bài 8 -->
+            <div id="tab8" class="tab-content">
+                <h3>Nhân trắc học: Kiểm tra số tuổi</h3>
+                <div class="input-group"><label>Nhập một số nguyên bất kỳ:</label><input type="text" id="b8_age" placeholder="Ví dụ: 20"></div>
+                <button class="calc-btn" onclick="giaiBài8()">Kiểm Tra Tuổi</button>
+                <div id="res8" class="result-box"></div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Nhúng file logic xử lý tổng hợp -->
+    <script src="./exercise02.js"></script>
+</body>
+</html>

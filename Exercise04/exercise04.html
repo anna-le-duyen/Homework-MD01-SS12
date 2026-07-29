@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Trực Quan Vòng Lặp</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 0; display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background-color: #0f172a; color: #ffffff; padding: 25px 15px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; box-shadow: 4px 0 15px rgba(0,0,0,0.05); }
+        .sidebar-title { font-size: 14px; font-weight: bold; padding: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #1e293b; margin-bottom: 15px; }
+        .tab-btn { background: none; border: none; padding: 12px 15px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500; color: #94a3b8; text-align: left; transition: all 0.2s ease; }
+        .tab-btn:hover { background-color: #1e293b; color: #ffffff; }
+        .tab-btn.active { background-color: #2563eb; color: #ffffff; font-weight: 600; }
+        
+        .main-content { flex: 1; padding: 40px; display: flex; justify-content: center; align-items: flex-start; box-sizing: border-box; }
+        .app-card { background: #ffffff; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); max-width: 550px; width: 100%; box-sizing: border-box; }
+        h3 { color: #1e293b; margin-top: 0; margin-bottom: 10px; font-size: 22px; }
+        p.desc { color: #64748b; font-size: 14px; margin-bottom: 25px; line-height: 1.5; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .input-group { margin-bottom: 18px; text-align: left; }
+        label { display: block; font-weight: 600; color: #475569; margin-bottom: 6px; font-size: 14px; }
+        input { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 15px; box-sizing: border-box; outline: none; transition: 0.2s; background-color: #f8fafc; }
+        input:focus { border-color: #2563eb; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        button.action-btn { width: 100%; background: #2563eb; color: white; border: none; padding: 14px; font-size: 15px; border-radius: 10px; cursor: pointer; font-weight: bold; margin-top: 5px; transition: 0.2s; }
+        button.action-btn:hover { background: #1d4ed8; }
+        
+        .result-box { margin-top: 20px; padding: 16px; border-radius: 10px; font-size: 15px; display: none; border-left: 5px solid #cbd5e1; line-height: 1.6; max-height: 250px; overflow-y: auto; word-break: break-all; }
+        .badge { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: 600; padding: 4px 10px; border-radius: 6px; font-size: 14px; display: inline-block; margin: 3px; }
+        .badge-fizz { background: #fef3c7; color: #d97706; border-color: #fde68a; }
+        .badge-buzz { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .badge-fizzbuzz { background: #fce7f3; color: #be185d; border-color: #fbcfe8; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar thanh điều hướng -->
+    <div class="sidebar">
+        <div class="sidebar-title">Luyện tập Vòng lặp (Phần 1)</div>
+        <button class="tab-btn active" onclick="switchTab(1)">🔢 Bài 1: Đếm 1 - 100</button>
+        <button class="tab-btn" onclick="switchTab(2)">🌡️ Bài 2: Nhập Nhiệt Độ</button>
+        <button class="tab-btn" onclick="switchTab(3)">🌀 Bài 3: 20 Số Fibonacci</button>
+        <button class="tab-btn" onclick="switchTab(4)">🔍 Bài 4: Fibonacci ÷ 5</button>
+        <button class="tab-btn" onclick="switchTab(5)">🧮 Bài 5: Tổng Fibonacci</button>
+        <button class="tab-btn" onclick="switchTab(6)">➕ Bài 6: Tổng Số ÷ 7</button>
+        <button class="tab-btn" onclick="switchTab(7)">✨ Bài 7: FizzBuzz</button>
+    </div>
+
+    <!-- Vùng Card nội dung -->
+    <div class="main-content">
+        <div class="app-card">
+            
+            <!-- Bài 1 -->
+            <div id="tab1" class="tab-content active">
+                <h3>Vòng lặp đếm số</h3>
+                <p class="desc">Hệ thống thực thi vòng lặp từ 1 đến 100. Kích hoạt thông báo "Đã hoàn thành" chính xác tại điểm kiểm thử số 99.</p>
+                <button class="action-btn" onclick="runBài1()">Chạy Vòng Lặp</button>
+                <div id="res1" class="result-box"></div>
+            </div>
+
+            <!-- Bài 2 -->
+            <div id="tab2" class="tab-content">
+                <h3>Giám sát nhiệt độ cảm biến</h3>
+                <p class="desc">Mô phỏng máy quét nhiệt độ liên tục. Sử dụng hộp thoại đầu vào, yêu cầu tăng nếu dưới 20°C, yêu cầu giảm nếu trên 100°C.</p>
+                <button class="action-btn" onclick="runBài2()">Kích Hoạt Cảm Biến</button>
+                <div id="res2" class="result-box"></div>
+            </div>
+
+            <!-- Bài 3 -->
+            <div id="tab3" class="tab-content">
+                <h3>Chuỗi Fibonacci đầu tiên</h3>
+                <p class="desc">Khởi tạo mảng dữ liệu quy luật Fibonacci, tự động tìm kiếm và xuất ra màn hình giao diện 20 số đầu tiên.</p>
+                <button class="action-btn" onclick="runBài3()">Khởi Tạo Chuỗi</button>
+                <div id="res3" class="result-box"></div>
+            </div>
+
+            <!-- Bài 4 -->
+            <div id="tab4" class="tab-content">
+                <h3>Điểm chốt Fibonacci chia hết cho 5</h3>
+                <p class="desc">Thuật toán dò tìm phần tử đầu tiên xuất hiện trong dải số Fibonacci (bắt đầu từ số lớn hơn 0) thỏa mãn điều kiện chia hết cho 5.</p>
+                <button class="action-btn" onclick="runBài4()">Tìm Số Thỏa Mãn</button>
+                <div id="res4" class="result-box"></div>
+            </div>
+
+            <!-- Bài 5 -->
+            <div id="tab5" class="tab-content">
+                <h3>Tích lũy tổng chuỗi Fibonacci</h3>
+                <p class="desc">Thuật toán lặp tính toán tổng giá trị lũy kế của 20 số đầu tiên thuộc dải cấu trúc Fibonacci.</p>
+                <button class="action-btn" onclick="runBài5()">Tính Tổng Chuỗi</button>
+                <div id="res5" class="result-box"></div>
+            </div>
+
+            <!-- Bài 6 -->
+            <div id="tab6" class="tab-content">
+                <h3>Tổng tích lũy số tự nhiên chia hết cho 7</h3>
+                <p class="desc">Thực hiện tính tổng của 30 số tự nhiên đầu tiên (bắt đầu từ 7 hoặc từ 0 tùy quy ước, ứng dụng sẽ chạy từ mốc số dương đầu tiên là 7) chia hết cho 7.</p>
+                <button class="action-btn" onclick="runBài6()">Tích Lũy Tổng</button>
+                <div id="res6" class="result-box"></div>
+            </div>
+
+            <!-- Bài 7 -->
+            <div id="tab7" class="tab-content">
+                <h3>Trực quan hóa thuật toán FizzBuzz</h3>
+                <p class="desc">Trò chơi đếm số kinh điển từ 1 đến 100: Số ÷ 3 thay bằng "Fizz", Số ÷ 5 thay bằng "Buzz", Số ÷ cả 3 và 5 thay bằng "FizzBuzz".</p>
+                <button class="action-btn" onclick="runBài7()">Bắt Đầu Đếm</button>
+                <div id="res7" class="result-box"></div>
+            </div>
+
+        </div>
+    </div>
+    <!-- Liên kết script xử lý -->
+    <script src="./exercise04.js"></script>
+</body>
+</html>

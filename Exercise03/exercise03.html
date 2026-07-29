@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Trực Quan Số Nguyên Tố</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .prime-card { background: #ffffff; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); max-width: 480px; width: 100%; text-align: center; }
+        h2 { color: #0f172a; margin-top: 0; margin-bottom: 8px; font-size: 22px; }
+        p.desc { color: #64748b; font-size: 14px; margin-bottom: 25px; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 25px; }
+        input { flex: 1; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; transition: 0.2s; }
+        input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        button { background: #3b82f6; color: white; border: none; padding: 12px 24px; font-size: 15px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s; white-space: nowrap; }
+        button:hover { background: #2563eb; }
+        /* Lưới hiển thị các ô số nguyên tố */
+        .prime-grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 15px; }
+        .prime-item { background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; font-weight: 600; padding: 8px 14px; border-radius: 8px; font-size: 15px; animation: scaleIn 0.3s ease forwards; opacity: 0; transform: scale(0.9); }
+        @keyframes scaleIn { to { opacity: 1; transform: scale(1); } }
+        .error-msg { color: #ef4444; font-weight: 600; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="prime-card">
+    <h2>✨ Prime Number Generator</h2>
+    <p class="desc">Ứng dụng tự động tìm kiếm và kết xuất chuỗi số nguyên tố</p>
+    
+    <div class="input-group">
+        <input type="number" id="primeCount" value="20" min="1" placeholder="Nhập số lượng (Ví dụ: 20)">
+        <button onclick="generatePrimes()">Tìm Kiếm</button>
+    </div>
+
+    <div id="primeResult" class="prime-grid"></div>
+</div>
+<script src="./exercise03.js"></script>
+</body>
+</html>

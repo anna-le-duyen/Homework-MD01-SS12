@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Luyện Tập Cấu Trúc Điều Kiện (1)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .app-card { background: #ffffff; padding: 30px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); max-width: 500px; width: 100%; }
+        h2 { text-align: center; color: #1e293b; margin-top: 0; font-size: 22px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
+        .tabs { display: flex; gap: 5px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn { background: #e2e8f0; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap; transition: 0.2s; }
+        .tab-btn.active { background: #3b82f6; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; color: #475569; margin-bottom: 5px; font-size: 14px; }
+        input { width: 100%; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px; box-sizing: border-box; outline: none; transition: 0.2s; }
+        input:focus { border-color: #3b82f6; }
+        button.action-btn { width: 100%; background: #3b82f6; color: white; border: none; padding: 12px; font-size: 15px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.2s; }
+        button.action-btn:hover { background: #2563eb; }
+        .result-box { margin-top: 15px; padding: 12px; border-radius: 8px; font-size: 15px; display: none; border-left: 5px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <h2>🎯 App Luyện Tập Cấu Trúc Điều Kiện</h2>
+    
+    <!-- Thanh chọn bài tập -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">Bài 1</button>
+        <button class="tab-btn" onclick="switchTab(2)">Bài 2</button>
+        <button class="tab-btn" onclick="switchTab(3)">Bài 3</button>
+        <button class="tab-btn" onclick="switchTab(4)">Bài 4</button>
+        <button class="tab-btn" onclick="switchTab(5)">Bài 5</button>
+    </div>
+
+    <!-- Nội dung Bài 1 -->
+    <div id="tab1" class="tab-content active">
+        <p style="color:#64748b; font-size:14px;">Kiểm tra xem số a có chia hết cho số b hay không.</p>
+        <div class="input-group"><label>Số a:</label><input type="text" id="b1_a" placeholder="Ví dụ: 10"></div>
+        <div class="input-group"><label>Số b:</label><input type="text" id="b1_b" placeholder="Ví dụ: 2"></div>
+        <button class="action-btn" onclick="giaiBai1()">Kiểm Tra Chia Hết</button>
+        <div id="res1" class="result-box"></div>
+    </div>
+
+    <!-- Nội dung Bài 2 -->
+    <div id="tab2" class="tab-content">
+        <p style="color:#64748b; font-size:14px;">Kiểm tra điều kiện độ tuổi học sinh vào lớp 10.</p>
+        <div class="input-group"><label>Nhập tuổi học sinh:</label><input type="text" id="b2_age" placeholder="Ví dụ: 15"></div>
+        <button class="action-btn" onclick="giaiBai2()">Kiểm Tra Tuổi</button>
+        <div id="res2" class="result-box"></div>
+    </div>
+
+    <!-- Nội dung Bài 3 -->
+    <div id="tab3" class="tab-content">
+        <p style="color:#64748b; font-size:14px;">Kiểm tra xem một số nguyên lớn hơn, nhỏ hơn hay bằng 0.</p>
+        <div class="input-group"><label>Nhập số nguyên bất kỳ:</label><input type="text" id="b3_num" placeholder="Ví dụ: -5"></div>
+        <button class="action-btn" onclick="giaiBai3()">Xác Định Dấu</button>
+        <div id="res3" class="result-box"></div>
+    </div>
+
+    <!-- Nội dung Bài 4 -->
+    <div id="tab4" class="tab-content">
+        <p style="color:#64748b; font-size:14px;">Tìm giá trị lớn nhất trong ba số nguyên nhập vào.</p>
+        <div class="input-group"><label>Số thứ nhất:</label><input type="text" id="b4_n1"></div>
+        <div class="input-group"><label>Số thứ hai:</label><input type="text" id="b4_n2"></div>
+        <div class="input-group"><label>Số thứ hai:</label><input type="text" id="b4_n3"></div>
+        <button class="action-btn" onclick="giaiBai4()">Tìm Số Lớn Nhất</button>
+        <div id="res4" class="result-box"></div>
+    </div>
+
+    <!-- Nội dung Bài 5 -->
+    <div id="tab5" class="tab-content">
+        <p style="color:#64748b; font-size:14px;">Xếp hạng học lực dựa trên điểm kiểm tra, giữa kỳ và cuối kỳ.</p>
+        <div class="input-group"><label>Điểm kiểm tra (Hệ số 1 - 20%):</label><input type="text" id="b5_1"></div>
+        <div class="input-group"><label>Điểm giữa kỳ (Hệ số 2 - 30%):</label><input type="text" id="b5_2"></div>
+        <div class="input-group"><label>Điểm cuối kỳ (Hệ số 3 - 50%):</label><input type="text" id="b5_3"></div>
+        <button class="action-btn" onclick="giaiBai5()">Xếp Hạng Học Lực</button>
+        <div id="res5" class="result-box"></div>
+    </div>
+</div>
+<script src="./exercise01.js"></script>
+</body>
+</html>
